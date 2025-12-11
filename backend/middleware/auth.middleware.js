@@ -1,8 +1,8 @@
-// src/middleware/auth.middleware.js
 import jwt from 'jsonwebtoken';
 import User from '../models/user.model.js';
 
-const JWT_SECRET = process.env.JWT_SECRET;
+const JWT_SECRET = process.env.JWT_SECRET|| 'mysecreatkey';
+console.log('JWT_SECRET in auth.middleware.js:', JWT_SECRET);
 if (!JWT_SECRET) throw new Error('JWT_SECRET not set');
 
 const auth = async (req, res, next) => {

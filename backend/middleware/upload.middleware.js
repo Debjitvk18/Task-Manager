@@ -1,4 +1,3 @@
-// src/middleware/upload.middleware.js
 import multer from 'multer';
 import mongoose from 'mongoose';
 import { Readable } from 'stream';

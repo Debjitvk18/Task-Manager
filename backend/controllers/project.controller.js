@@ -1,4 +1,3 @@
-// src/controllers/project.controller.js
 import Project from '../models/project.model.js';
 import Task from '../models/task.model.js';
 

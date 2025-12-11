@@ -1,4 +1,3 @@
-// src/routes/task.routes.js
 import express from 'express';
 import auth from '../middleware/auth.middleware.js';
 import { createTask, getTask, updateTask, removeTask } from '../controllers/task.controller.js';

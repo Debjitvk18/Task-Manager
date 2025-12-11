@@ -1,4 +1,3 @@
-// src/app.js
 import express from 'express';
 import dotenv from 'dotenv';
 dotenv.config();
@@ -11,20 +10,20 @@ import taskRoutes from './routes/task.routes.js';
 
 const app = express();
 
-app.use(express.json({ limit: '5mb' }));
+
 app.use(express.urlencoded({ extended: true }));
 
-// mount routes
+app.use(express.json());
 app.use('/auth', authRoutes);
 app.use('/admin', adminRoutes);
 app.use('/user', userRoutes);
 app.use('/projects', projectRoutes);
 app.use('/tasks', taskRoutes);
 
-// basic root
+
 app.get('/', (req, res) => res.json({ success:true, data: 'API running' }));
 
-// error handler simple
+
 app.use((err, req, res, next) => {
   console.error('Unhandled error', err);
   res.status(500).json({ success:false, error: 'Server error' });

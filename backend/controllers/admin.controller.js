@@ -118,6 +118,49 @@ export const listTasks = async (req, res) => {
     res.status(500).json({ success:false, error: 'Server error' });
   }
 };
+export const createTask = async (req, res) => {
+  try {
+    const { title, description, pId, assignedTo } = req.body;
+
+    // basic validation
+    if (!title || !pId) {
+      return res.status(400).json({ success: false, error: 'title and pId are required' });
+    }
+
+    // check project exists
+    const project = await Project.findById(pId);
+    if (!project) {
+      return res.status(404).json({ success: false, error: 'Project not found' });
+    }
+
+    // if assignedTo provided, verify user exists
+    if (assignedTo) {
+      const user = await User.findById(assignedTo);
+      if (!user) {
+        return res.status(404).json({ success: false, error: 'Assigned user not found' });
+      }
+    }
+
+    // create task (status defaults to 'todo')
+    const task = await Task.create({
+      title,
+      description: description || '',
+      pId,
+      assignedTo: assignedTo || null,
+      status: 'todo'
+    });
+
+    // populate a little for the response
+    const populated = await Task.findById(task._id)
+      .populate('assignedTo', 'name email')
+      .populate('pId', 'title');
+
+    return res.status(201).json({ success: true, data: populated });
+  } catch (err) {
+    console.error('createTask error', err);
+    return res.status(500).json({ success: false, error: 'Server error' });
+  }
+};
 
 // Edit task (admin)
 export const editTask = async (req, res) => {

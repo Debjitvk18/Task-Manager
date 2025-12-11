@@ -1,4 +1,3 @@
-// src/routes/project.routes.js
 import express from 'express';
 import auth from '../middleware/auth.middleware.js';
 import { createProject as createProjectAdmin } from '../controllers/admin.controller.js';

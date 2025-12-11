@@ -2,20 +2,21 @@ import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import User from '../models/user.model.js';
 
-const JWT_SECRET = process.env.JWT_SECRET;
+const JWT_SECRET = process.env.JWT_SECRET||'mysecreatkey';
 if (!JWT_SECRET) throw new Error('JWT_SECRET not set in env');
 
 export const register = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password,role } = req.body;
+    console.log(req.body.role);
     if (!name || !email || !password) return res.status(400).json({ success:false, error: 'Missing fields' });
 
     const existing = await User.findOne({ email: email.toLowerCase() });
     if (existing) return res.status(409).json({ success:false, error: 'Email already used' });
 
     const passwordHash = await bcrypt.hash(password, 10);
-    const user = await User.create({ name, email: email.toLowerCase(), passwordHash, role: 'user' });
-    return res.status(201).json({ success:true, data: { uid: user._id, name: user.name, email: user.email }});
+    const user = await User.create({ name, email: email.toLowerCase(), passwordHash, role:role });
+    return res.status(201).json({ success:true, data: { uid: user._id, name: user.name, email: user.email, role:user.role }});
   } catch (err) {
     console.error(err);
     res.status(500).json({ success:false, error: 'Server error' });
@@ -41,3 +42,13 @@ export const login = async (req, res) => {
     res.status(500).json({ success:false, error: 'Server error' });
   }
 };
+
+export const logout = (req, res) => {
+  try {
+    return res.json({ success: true, message: 'Logged out successfully' });
+  } catch (err) {
+    console.error('logout error', err);
+    res.status(500).json({ success: false, error: 'Server error' });
+  }
+};
+

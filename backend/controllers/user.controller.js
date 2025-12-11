@@ -1,4 +1,3 @@
-// src/controllers/user.controller.js
 import User from '../models/user.model.js';
 import Task from '../models/task.model.js';
 import mongoose from 'mongoose';
@@ -17,6 +16,23 @@ export const updateProfile = async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ success:false, error: 'Server error' });
+  }
+};
+// View logged-in user's profile
+export const viewProfile = async (req, res) => {
+  try {
+    const userId = req.user.id; // Comes from auth middleware
+
+    const user = await User.findById(userId).select('-passwordHash');
+    if (!user) {
+      return res.status(404).json({ success: false, error: 'User not found' });
+    }
+
+    res.json({ success: true, data: user });
+
+  } catch (err) {
+    console.error('viewProfile error', err);
+    res.status(500).json({ success: false, error: 'Server error' });
   }
 };
 
