@@ -18,7 +18,7 @@ export const updateProfile = async (req, res) => {
     res.status(500).json({ success:false, error: 'Server error' });
   }
 };
-// View logged-in user's profile
+
 export const viewProfile = async (req, res) => {
   try {
     const userId = req.user.id; // Comes from auth middleware

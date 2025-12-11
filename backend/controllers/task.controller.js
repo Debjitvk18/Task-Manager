@@ -7,7 +7,7 @@ export const createTask = async (req, res) => {
     const { title, description, pId, assignedTo } = req.body;
     if (!title || !pId) return res.status(400).json({ success:false, error: 'Missing fields' });
 
-    // Check project exists
+   
     const project = await Project.findById(pId);
     if (!project) return res.status(404).json({ success:false, error: 'Project not found' });
 
@@ -19,7 +19,7 @@ export const createTask = async (req, res) => {
   }
 };
 
-// Get task detail
+
 export const getTask = async (req, res) => {
   try {
     const { tid } = req.params;
