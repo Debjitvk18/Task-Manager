@@ -1,4 +1,3 @@
-// src/app/tasks/page.js
 'use client';
 import useProtected from '../../lib/protected-route';
 import { useEffect, useState } from 'react';

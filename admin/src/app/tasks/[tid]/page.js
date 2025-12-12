@@ -14,6 +14,7 @@ export default function TaskDetail() {
   useEffect(()=>{
     (async()=> {
       const res = await getTask(tid).catch(()=>null);
+      console.log("Fetched task:", res?.data || res);
       setTask(res?.data || res);
     })();
   },[tid]);

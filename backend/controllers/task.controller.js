@@ -15,6 +15,7 @@ export const createTask = async (req, res) => {
     res.status(201).json({ success:true, data: task });
   } catch (err) {
     console.error(err);
+    console.log(err)
     res.status(500).json({ success:false, error: 'Server error' });
   }
 };

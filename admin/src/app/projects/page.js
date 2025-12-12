@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { listProjects, deleteProject } from '../../services/project.service';
 import Link from 'next/link';
 import Table from '../../components/table';
-
+const name = typeof window !== 'undefined' ? localStorage.getItem('name') : null;
 export default function ProjectsPage() {
   useProtected();
   const [projects, setProjects] = useState([]);
@@ -20,8 +20,9 @@ export default function ProjectsPage() {
   const cols = [
     { key: 'title', title: 'Title' },
     { key: 'description', title: 'Description' },
-    { key: 'owner', title: 'Owner', render: r=>r.owner ? r.owner : 'Admin' },
-    { key: 'actions', title: 'Actions', render: r => (<div className="flex gap-2"><Link href={`/projects/${r._id}`} className="text-indigo-600">View</Link><button onClick={async()=>{ if(confirm('Delete project?')){ await deleteProject(r._id); setProjects(ps=>ps.filter(x=>x._id!==r._id)); }}} className="text-red-600">Delete</button></div>)}
+    { key: 'owner', title: 'Owner', render: r=>r.owner ? name : name },
+    { key: 'actions', title: 'Actions', render: r => (<div className="flex gap-2"><Link href={`/projects/${r._id}`} className="text-indigo-600">View</Link>
+    <button onClick={async()=>{ if(confirm('Delete project?')){ await deleteProject(r._id); setProjects(ps=>ps.filter(x=>x._id!==r._id)); }}} className="text-red-600">Delete</button></div>)}
   ];
 
   return (

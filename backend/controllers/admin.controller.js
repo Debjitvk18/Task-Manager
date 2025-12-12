@@ -21,6 +21,31 @@ export const addUser = async (req, res) => {
   }
 };
 
+export const listUsers = async (req, res) => {
+  try {
+    const users = await User.find().select('-passwordHash').sort({ createdAt: -1 });  
+    res.json({ success:true, data: users });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success:false, error: 'Server error' });
+  }
+};
+export const editUser = async (req, res) => {
+  try {
+    const { uid } = req.params;
+    const update = req.body;
+    if (update.password) {
+      update.passwordHash = await bcrypt.hash(update.password, 10);
+      delete update.password;
+    }
+    const user = await User.findByIdAndUpdate(uid, update, { new: true }).select('-passwordHash');
+    res.json({ success:true, data: user });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success:false, error: 'Server error' });
+  }
+};
+
 // Delete user
 export const deleteUser = async (req, res) => {
   try {

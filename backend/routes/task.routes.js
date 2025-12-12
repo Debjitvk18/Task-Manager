@@ -8,7 +8,7 @@ const router = express.Router();
 router.use(auth);
 router.get('/filter',filterTasks);
 // Admin create/update/delete tasks
-router.post('/', isAdmin, createTask);
+router.post('/createtask', isAdmin, createTask);
 router.get('/:tid', getTask);
 router.patch('/:tid', isAdmin, updateTask);
 router.delete('/:tid', isAdmin, removeTask);

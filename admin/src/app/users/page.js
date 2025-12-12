@@ -12,7 +12,7 @@ export default function UsersPage() {
   useEffect(()=>{
     (async()=> {
       const res = await listUsers().catch(()=>null);
-      // adapt to your backend shape
+      
       const data = res?.data?.users || res?.data || res;
       setUsers(data || []);
     })();

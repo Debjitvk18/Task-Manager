@@ -1,27 +1,49 @@
 'use client';
+
 import useProtected from '../../../lib/protected-route';
 import { useRouter, useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import api from '../../../lib/axios';
 
-export default function EditUser() {
+export default function EditUserPage() {
   useProtected();
   const router = useRouter();
-  const params = useParams();
-  const uid = params.uid;
+  const { uid } = useParams();
   const [user, setUser] = useState(null);
 
-  useEffect(()=>{
-    (async()=>{
-      const res = await api.get(`/admin/users/${uid}`).catch(()=>null);
-      setUser(res?.data?.data || res?.data || res);
-    })();
-  },[uid]);
+  // Fetch single user
+  useEffect(() => {
+    (async () => {
+      const res = await api.get(`/admin/users/${uid}`).catch((err) => {
+        console.log("Error fetching user:", err);
+        return null;
+      });
 
-  async function save(e){
+      console.log("Fetched user:", res?.data);
+
+      setUser(res?.data?.data || null);
+    })();
+  }, [uid]);
+
+  // Save user
+  async function save(e) {
     e.preventDefault();
-    await api.put(`/admin/users/${uid}`, user).catch(()=>null);
-    router.push('/users');
+
+    const res = await api
+      .patch(`/admin/edituser/${uid}`, user)
+      .catch((err) => {
+        console.log("Update error:", err);
+        return null;
+      });
+
+    console.log("Update response:", res?.data);
+
+    if (res?.data?.success) {
+      alert("User Updated Successfully!");
+      router.push('/users');
+    } else {
+      alert("Failed to update user");
+    }
   }
 
   if (!user) return <div>Loading...</div>;
@@ -29,17 +51,45 @@ export default function EditUser() {
   return (
     <div>
       <h1 className="text-2xl font-semibold mb-4">Edit User</h1>
-      <form onSubmit={save} className="space-y-3 max-w-md">
-        <input value={user.name||''} onChange={e=>setUser({...user, name:e.target.value})} className="w-full p-2 border rounded" />
-        <input value={user.email||''} onChange={e=>setUser({...user, email:e.target.value})} className="w-full p-2 border rounded" />
-        <select value={user.role||'user'} onChange={e=>setUser({...user, role:e.target.value})} className="p-2 border rounded">
+
+      <form onSubmit={save} className="space-y-4 max-w-md">
+        <input
+          className="w-full p-2 border rounded"
+          value={user.name || ""}
+          onChange={(e) => setUser({ ...user, name: e.target.value })}
+          placeholder="Name"
+        />
+
+        <input
+          className="w-full p-2 border rounded"
+          value={user.email || ""}
+          onChange={(e) => setUser({ ...user, email: e.target.value })}
+          placeholder="Email"
+        />
+
+        <select
+          className="w-full p-2 border rounded"
+          value={user.role || "user"}
+          onChange={(e) => setUser({ ...user, role: e.target.value })}
+        >
           <option value="user">User</option>
           <option value="admin">Admin</option>
         </select>
-        <div className="flex gap-2">
-          <button className="bg-indigo-600 text-white px-4 py-2 rounded">Save</button>
-          <button type="button" onClick={async()=>{ await api.delete(`/admin/deleteuser/${uid}`); router.push('/users'); }} className="text-red-600">Delete</button>
-        </div>
+
+        <select
+          className="w-full p-2 border rounded"
+          value={user.isActive ? "true" : "false"}
+          onChange={(e) =>
+            setUser({ ...user, isActive: e.target.value === "true" })
+          }
+        >
+          <option value="true">Active</option>
+          <option value="false">Inactive</option>
+        </select>
+
+        <button className="bg-indigo-600 text-white px-4 py-2 rounded" type="submit">
+          Save
+        </button>
       </form>
     </div>
   );
