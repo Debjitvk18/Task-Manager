@@ -1,5 +1,7 @@
 import express from 'express';
 import dotenv from 'dotenv';
+import cors from 'cors';
+
 dotenv.config();
 
 import authRoutes from './routes/auth.routes.js';
@@ -11,15 +13,20 @@ import taskRoutes from './routes/task.routes.js';
 const app = express();
 
 
-app.use(express.urlencoded({ extended: true }));
+app.use(cors({
+  origin: ["http://localhost:3000", "http://localhost:3001"],   
+  credentials: true                  
+}));
 
+app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+
+
 app.use('/auth', authRoutes);
 app.use('/admin', adminRoutes);
 app.use('/user', userRoutes);
 app.use('/projects', projectRoutes);
 app.use('/tasks', taskRoutes);
-
 
 app.get('/', (req, res) => res.json({ success:true, data: 'API running' }));
 

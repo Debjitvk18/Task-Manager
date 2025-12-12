@@ -63,14 +63,14 @@ export const removeTask = async (req, res) => {
 export const filterTasks = async (req, res) => {
   try {
 
-    const allowedFilters = ["status", "assignedTo"];
+    const allowedFilters = ["status", "assignedTo","pId"];
 
  
     const mongoQuery = buildQuery(req.query, allowedFilters);
 
     const tasks = await Task.find(mongoQuery)
       .populate("assignedTo", "name email")
-      // .populate("pid", "name");
+      .populate("pId", "name");
 
     res.status(200).json({
       success: true,

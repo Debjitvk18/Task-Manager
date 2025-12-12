@@ -1,4 +1,3 @@
-// utils/buildQuery.js
 export const buildQuery = (queryParams, allowedFilters = []) => {
   const query = {};
 
