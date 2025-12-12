@@ -1,6 +1,6 @@
 import Task from '../models/task.model.js';
 import Project from '../models/project.model.js';
-
+import { buildQuery } from "../utils/buildQuery.js";
 // Admin: create task
 export const createTask = async (req, res) => {
   try {
@@ -57,5 +57,27 @@ export const removeTask = async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ success:false, error: 'Server error' });
+  }
+};
+
+export const filterTasks = async (req, res) => {
+  try {
+
+    const allowedFilters = ["status", "assignedTo"];
+
+ 
+    const mongoQuery = buildQuery(req.query, allowedFilters);
+
+    const tasks = await Task.find(mongoQuery)
+      .populate("assignedTo", "name email")
+      // .populate("pid", "name");
+
+    res.status(200).json({
+      success: true,
+      count: tasks.length,
+      tasks,
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
   }
 };
