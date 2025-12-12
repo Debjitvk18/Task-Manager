@@ -14,7 +14,7 @@ export default function EditUserPage() {
   // Fetch single user
   useEffect(() => {
     (async () => {
-      const res = await api.get(`/admin/users/${uid}`).catch((err) => {
+      const res = await api.get(`/admin/users/`).catch((err) => {
         console.log("Error fetching user:", err);
         return null;
       });

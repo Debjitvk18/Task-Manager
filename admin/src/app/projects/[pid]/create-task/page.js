@@ -30,7 +30,7 @@ export default function CreateTaskPage() {
     e.preventDefault();
 
     const res = await createTask(form).catch((err) => err?.response?.data);
-
+    console.log("Create task response:", res);
     if (res?.success) {
       alert("Task created successfully!");
       router.push(`/projects/${pid}`);
