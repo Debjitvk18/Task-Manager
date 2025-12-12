@@ -9,9 +9,12 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@heroicons/react": "^2.2.0",
+    "axios": "^1.13.2",
     "dotenv": "^17.2.3",
     "next": "16.0.8",
     "react": "19.2.1",
+    "react-beautiful-dnd": "^13.1.1",
     "react-dom": "19.2.1"
   },
   "devDependencies": {
