@@ -14,7 +14,7 @@ export default function ProjectDetail() {
 
   useEffect(() => {
     (async () => {
-      // Get project details
+      
       const resProject = await getProject(pid).catch(() => null);
       setProject(resProject?.data || resProject);
       console.log("Fetched project:", resProject?.data || resProject);
