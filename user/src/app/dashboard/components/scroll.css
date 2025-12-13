@@ -1,0 +1,8 @@
+.kanban-column {
+     -ms-overflow-style:none;
+     scrollbar-width:none;
+     overflow-y: scroll;
+}
+.kanban-column::-webkit-scrollbar {
+    display:none;
+}

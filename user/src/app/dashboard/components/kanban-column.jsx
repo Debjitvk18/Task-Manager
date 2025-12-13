@@ -1,32 +1,62 @@
-'use client';
+"use client";
+import React from "react";
+import styled from "styled-components";
+import Card from "./task-card";
+import "./scroll.css";
+import { Droppable } from "react-beautiful-dnd";
 
-import { Droppable } from 'react-beautiful-dnd';
-import TaskCard from './task-card';
+const Container = styled.div`
+    background-color: #f4f5f7;
+    border-radius: 2.5px;
+    width: 400px;
+    height: 900px;
+    overflow-y: scroll;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    border: 1px solid gray;
+`;
 
-export default function KanbanColumn({ column, tasks }) {
-  const title = {
-    todo: 'Todo',
-    inprogress: 'In Progress',
-    testing: 'Testing',
-    done: 'Done',
-  }[column];
+const Title = styled.h3`
+    padding: 8px;
+    background-color: pink;
+    text-align: center;
+`;
 
-  return (
-    <div className="bg-gray-200 p-3 rounded-lg">
-      <h2 className="font-semibold mb-2">{title}</h2>
+const TaskList = styled.div`
+    padding: 3px;
+    transistion: background-color 0.2s ease;
+    background-color: #f4f5f7;
+    flex-grow: 1;
+    min-height: 100px;
+`;
 
-      <Droppable droppableId={column}>
-        {(provided) => (
-          <div ref={provided.innerRef}
-               {...provided.droppableProps}
-               className="space-y-3 min-h-[300px]">
-            {tasks.map((task, index) => (
-              <TaskCard key={task._id} task={task} index={index} />
-            ))}
-            {provided.placeholder}
-          </div>
-        )}
-      </Droppable>
-    </div>
-  );
+export default function KanbanColumn({ title, tasks, id }) {
+    return (
+        <Container className="column">
+            <Title
+                style={{
+                    backgroundColor: "lightblue",
+                    position: "sticky",
+                    top: "0",
+                }}
+            >
+                {title}
+            </Title>
+            <Droppable droppableId={id}>
+                {(provided, snapshot) => (
+                    <TaskList
+                        ref={provided.innerRef}
+                        {...provided.droppableProps}
+                      
+                    >
+                        {tasks.map((task, index) => (
+                            <Card key={task._id || task.id || task.tid} index={index} task={task} />
+                           ))}
+
+                        {provided.placeholder}
+                    </TaskList>
+                )}
+            </Droppable>
+        </Container>
+    );
 }

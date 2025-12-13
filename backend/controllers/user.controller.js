@@ -45,7 +45,7 @@ export const viewTasks = async (req, res) => {
     if (pId) filter.pId = pId;
 
     const skip = (page - 1) * limit;
-    const tasks = await Task.find(filter).sort({ createdAt: -1 }).skip(skip).limit(Number(limit)).populate('pId', 'title');
+    const tasks = await Task.find(filter).sort({ createdAt: -1 }).skip(skip).limit(Number(limit)).populate('pId', 'title').populate('assignedTo', 'name');
     res.json({ success:true, data: tasks });
   } catch (err) {
     console.error(err);
@@ -68,6 +68,7 @@ export const changeStatus = async (req, res) => {
     }
     task.status = status;
     await task.save();
+    await task.populate('assignedTo', 'name');
     res.json({ success:true, data: task });
   } catch (err) {
     console.error(err);

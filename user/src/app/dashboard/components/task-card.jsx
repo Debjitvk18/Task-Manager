@@ -1,22 +1,79 @@
-'use client';
+"use client";
+import React from "react";
+import { Draggable } from "react-beautiful-dnd";
+import styled from "styled-components";
+import { Avatar } from "antd";
+import { useRouter } from 'next/navigation';
 
-import { Draggable } from 'react-beautiful-dnd';
-import Link from 'next/link';
+const Container = styled.div`
+    border-radius: 10px;
+    box-shadow: 5px 5px 5px 2px grey;
+    padding: 8px;
+    color: #000;
+    margin-bottom: 8px;
+    min-height: 120px;
+    margin-left: 10px;
+    margin-right: 10px;
+    background-color: ${(props) => bgcolorChange(props)};
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+`;
 
-export default function TaskCard({ task, index }) {
-  return (
-    <Draggable draggableId={task._id} index={index}>
-      {(provided) => (
-        <Link href={`/tasks/${task._id}`}>
-          <div className="bg-red-100 p-3 mt-3 rounded shadow cursor-pointer"
-               ref={provided.innerRef}
-               {...provided.draggableProps}
-               {...provided.dragHandleProps}>
-            <h3 className="font-semibold">{task.title}</h3>
-            <p className="text-sm text-gray-500">{task.description}</p>
-          </div>
-        </Link>
-      )}
-    </Draggable>
-  );
+const TextContent = styled.div``;
+
+const Icons = styled.div`
+    display: flex;
+    justify-content: end;
+    padding: 2px;
+`;
+function bgcolorChange(props) {
+    return props.isDragging
+        ? "lightgreen"
+        : props.isDraggable
+            ? props.isBacklog
+                ? "#F2D7D5"
+                : "#DCDCDC"
+            : props.isBacklog
+                ? "#F2D7D5"
+                : "#EAF4FC";
+}
+
+export default function Card({ task, index }) {
+    const router = useRouter();
+    const id = task._id || task.id || task.tid || task.tid;
+    const assignedName = (task.assignedTo && task.assignedTo.name) || '';
+    return (
+        <Draggable draggableId={`${id}`} key={id} index={index}>
+            {(provided, snapshot) => (
+                <Container
+                    {...provided.draggableProps}
+                    {...provided.dragHandleProps}
+                    ref={provided.innerRef}
+                    onClick={() => router.push(`/tasks/${id}`)}
+                >
+                    <div style={{ display: "flex", justifyContent: "start", padding: 2 }}>
+            <span>
+              <small>
+                {task.pId && task.pId.title}
+                  {"  "}
+              </small>
+            </span>
+                    </div>
+                    <div
+                        style={{ display: "flex", justifyContent: "center", padding: 2 }}
+                    >
+                        <TextContent>{task.title}</TextContent>
+                    </div>
+                    <Icons>
+                        <div style={{display:'flex',gap:10,alignItems:'center'}}>
+                            <span style={{fontSize:15}}>{assignedName}</span>
+                            
+                        </div>
+                    </Icons>
+                </Container>
+            )}
+        </Draggable>
+    );
 }
