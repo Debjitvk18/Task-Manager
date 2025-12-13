@@ -8,8 +8,10 @@ export default function Sidebar() {
 
   const links = [
     { href: '/dashboard', label: 'Dashboard' },
+    {href:'/project', label:'Projects'},
     { href: '/profile', label: 'Profile' },
     { href: '/logout', label: 'Logout' }
+
   ];
 
   return (

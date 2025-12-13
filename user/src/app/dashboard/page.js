@@ -39,10 +39,10 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold mb-4">My Tasks</h1>
+      <h1 className="text-2xl font-semibold mb-4 ">My Tasks</h1>
 
       <DragDropContext onDragEnd={onDragEnd}>
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-4 gap-4 ">
           {Object.keys(columns).map(c => (
             <KanbanColumn key={c} column={c} tasks={columns[c]} />
           ))}
