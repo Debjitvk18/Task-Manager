@@ -11,7 +11,6 @@ export default function EditUserPage() {
   const { uid } = useParams();
   const [user, setUser] = useState(null);
 
-  // Fetch single user
   useEffect(() => {
     (async () => {
       const res = await api.get(`/admin/users/`).catch((err) => {
