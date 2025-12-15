@@ -1,4 +1,3 @@
-// src/components/modal.jsx
 'use client';
 export default function Modal({ open, onClose, children }) {
   if (!open) return null;

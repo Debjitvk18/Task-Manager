@@ -1,4 +1,3 @@
-// src/components/table.jsx
 'use client';
 export default function Table({ columns = [], rows = [] }) {
   return (

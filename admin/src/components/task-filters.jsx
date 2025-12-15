@@ -1,4 +1,3 @@
-// src/components/task-filters.jsx
 'use client';
 export default function TaskFilters({ filters, setFilters, users = [], projects = [] }) {
   return (

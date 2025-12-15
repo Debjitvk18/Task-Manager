@@ -26,11 +26,14 @@ export default function CreateUser() {
         <input required value={form.name} onChange={e=>setForm({...form, name:e.target.value})} placeholder="Name" className="w-full p-2 border rounded" />
         <input required value={form.email} onChange={e=>setForm({...form, email:e.target.value})} placeholder="Email" className="w-full p-2 border rounded" />
         <input required value={form.password} onChange={e=>setForm({...form, password:e.target.value})} placeholder="Password" className="w-full p-2 border rounded" />
-        <select value={form.role} onChange={e=>setForm({...form, role:e.target.value})} className="p-2 border rounded">
+        <div className='flex flex-row gap-5'>
+          <select value={form.role} onChange={e=>setForm({...form, role:e.target.value})} className="p-2 border rounded">
           <option value="user">User</option>
           <option value="admin">Admin</option>
         </select>
         <button className="bg-indigo-600 text-white px-4 py-2 rounded">Create</button>
+        </div>
+       
       </form>
     </div>
   );

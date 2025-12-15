@@ -1,4 +1,3 @@
-
 'use client';
 import useProtected from '../lib/protected-route';
 import api from '../lib/axios';
