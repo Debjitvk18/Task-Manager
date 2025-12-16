@@ -48,19 +48,19 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-6 h-full">
-      {/* Header */}
+    
       <h1 className="text-xl sm:text-2xl font-semibold">Dashboard</h1>
 
-      {/* Stats */}
+
       <StatsCards meta={meta} />
 
-      {/* Recent Tasks */}
+
       <div className="flex flex-col flex-1 min-h-0">
         <h2 className="text-base sm:text-lg font-medium mb-2">
           Recent Tasks
         </h2>
 
-        {/* Scroll Container */}
+        
         <div className="flex-1 overflow-y-auto space-y-4 pr-1">
           {tasks.slice(0, 6).map((t) => (
             <div
@@ -88,3 +88,4 @@ export default function DashboardPage() {
     </div>
   );
 }
+// 4330120896

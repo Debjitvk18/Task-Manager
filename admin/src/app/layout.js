@@ -9,7 +9,7 @@ export default function RootLayout({ children }) {
 
   return (
     <html lang="en">
-      <body className="flex min-h-screen bg-gray-100 overflow-hidden">
+      <body className="flex min-h-0 bg-gray-100 ">
 
        
         <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />

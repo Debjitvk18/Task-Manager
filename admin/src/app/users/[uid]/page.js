@@ -9,42 +9,61 @@ export default function EditUserPage() {
   useProtected();
   const router = useRouter();
   const { uid } = useParams();
+
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!uid) return;
+
     (async () => {
-      const res = await api.get(`/admin/users/`).catch((err) => {
+      try {
+        const res = await api.get(`/admin/users/`);
+        const foundUser = res.data.data.find(
+          (u) => u._id === uid
+        );
+
+        setUser(foundUser || null);
+      } catch (err) {
         console.log('Error fetching user:', err);
-        return null;
-      });
-      setUser(res?.data?.data || null);
+      } finally {
+        setLoading(false);
+      }
     })();
   }, [uid]);
 
   async function save(e) {
     e.preventDefault();
 
-    const res = await api
-      .patch(`/admin/edituser/${uid}`, user)
-      .catch((err) => {
-        console.log('Update error:', err);
-        return null;
-      });
+    try {
+      const res = await api.patch(
+        `/admin/edituser/${uid}`,
+        {
+          name: user.name,
+          email: user.email,
+          role: user.role,
+          isActive: user.isActive,
+        }
+      );
 
-    if (res?.data?.success) {
-      alert('User Updated Successfully!');
-      router.push('/users');
-    } else {
+      if (res.data.success) {
+        alert('User Updated Successfully!');
+        router.push('/users');
+      } else {
+        alert('Failed to update user');
+      }
+    } catch (err) {
+      console.log('Update error:', err);
       alert('Failed to update user');
     }
   }
 
-  if (!user) return <div className="p-4">Loading...</div>;
+  if (loading) return <div className="p-4">Loading...</div>;
+  if (!user) return <div className="p-4">User not found</div>;
 
   return (
     <div className="flex justify-center">
       <div className="w-full max-w-lg bg-white p-4 sm:p-6 rounded shadow">
-
         <h1 className="text-xl sm:text-2xl font-semibold mb-4">
           Edit User
         </h1>
@@ -53,21 +72,29 @@ export default function EditUserPage() {
           <input
             className="w-full p-2 sm:p-3 border rounded"
             value={user.name || ''}
-            onChange={(e) => setUser({ ...user, name: e.target.value })}
+            onChange={(e) =>
+              setUser({ ...user, name: e.target.value })
+            }
             placeholder="Name"
+            required
           />
 
           <input
             className="w-full p-2 sm:p-3 border rounded"
             value={user.email || ''}
-            onChange={(e) => setUser({ ...user, email: e.target.value })}
+            onChange={(e) =>
+              setUser({ ...user, email: e.target.value })
+            }
             placeholder="Email"
+            required
           />
 
           <select
             className="w-full p-2 sm:p-3 border rounded"
-            value={user.role || 'user'}
-            onChange={(e) => setUser({ ...user, role: e.target.value })}
+            value={user.role}
+            onChange={(e) =>
+              setUser({ ...user, role: e.target.value })
+            }
           >
             <option value="user">User</option>
             <option value="admin">Admin</option>
@@ -77,7 +104,10 @@ export default function EditUserPage() {
             className="w-full p-2 sm:p-3 border rounded"
             value={user.isActive ? 'true' : 'false'}
             onChange={(e) =>
-              setUser({ ...user, isActive: e.target.value === 'true' })
+              setUser({
+                ...user,
+                isActive: e.target.value === 'true',
+              })
             }
           >
             <option value="true">Active</option>
@@ -101,7 +131,6 @@ export default function EditUserPage() {
             </button>
           </div>
         </form>
-
       </div>
     </div>
   );

@@ -11,6 +11,7 @@ export async function updateTaskStatus(tid, status) {
 
 export async function getTask(tid) {
   const res = await api.get(`/tasks/${tid}`);
+  console.log('Task data:', res.data);
   return res.data.data;
 }
 
@@ -20,10 +21,8 @@ export async function addComment(tid, text) {
 
 export async function uploadFile(tid, file) {
   const fd = new FormData();
+  console.log('Uploading file:', file);
   fd.append('file', file);
-  return api.post(`/user/attachfile/${tid}`, fd, {
-    headers: {
-      'Content-Type': 'multipart/form-data'
-    }
-  });
+  // Let the browser/axios set the correct multipart boundary header
+  return api.post(`/user/attachfile/${tid}`, fd);
 }

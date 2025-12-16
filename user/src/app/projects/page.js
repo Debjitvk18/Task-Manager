@@ -41,7 +41,6 @@ export default function ProjectListPage() {
           >
             <h2 className="text-xl font-semibold">{project.title}</h2>
             <p className="text-gray-600 text-sm mt-1">{project.description}</p>
-            <p className="text-gray-600 text-sm mt-1">{project.assignedUsers}</p>
             <div className="mt-3 text-sm text-gray-500">
              
               <p><strong>Created:</strong> {new Date(project.createdAt).toLocaleDateString()}</p>

@@ -26,7 +26,7 @@ export default function Sidebar({ open, setOpen }) {
       <aside
         className={`
           fixed md:static z-40
-          w-64 max-md:w-full bg-white border
+          w-64 max-md:w-full min-h-screen bg-white border-r
           transform transition-transform duration-300
           ${open ? 'translate-x-0' : '-translate-x-full'}
           md:translate-x-0

@@ -17,8 +17,6 @@ export default function Navbar({ open, setOpen }) {
 
   return (
     <header className="bg-white h-20 flex items-center gap-3 px-4 sm:px-6 border-b shadow">
-
-    
       <button
         className="md:hidden text-2xl"
         onClick={() => setOpen(true)}

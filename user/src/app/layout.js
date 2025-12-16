@@ -15,7 +15,7 @@ export default function RootLayout({ children }) {
 
   return (
     <html lang="en">
-      <body className="min-h-screen flex bg-gray-100 overflow-hidden">
+      <body className="min-h-0 flex bg-gray-100 ">
 
        
         {!hideLayout && (
@@ -30,7 +30,7 @@ export default function RootLayout({ children }) {
             <Navbar open={sidebarOpen} setOpen={setSidebarOpen} />
           )}
 
-\
+
           <main className="flex-1  p-4 sm:p-6 overflow-y-auto">
             {children}
           </main>
